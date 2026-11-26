@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="mg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f7a4d"><link rel="icon" href="icon-192.png"><title>Ny Boutique-ko</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d2420;--mu:#6b746e;--ac:#1f7a4d;--ac2:#e8f3ec;--bd:#e2e0d8;--rd:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121513;--card:#1c211e;--tx:#ecefec;--mu:#9aa39d;--ac:#4cc287;--ac2:#1d2e25;--bd:#2c332e;--rd:#ef7a6d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121513;--card:#1c211e;--tx:#ecefec;--mu:#9aa39d;--ac:#4cc287;--ac2:#1d2e25;--bd:#2c332e;--rd:#ef7a6d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:15px;margin:18px 0 8px;color:var(--mu);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{font-size:12px;color:var(--mu)}.v{font-size:18px;font-weight:700;margin-top:2px}
+.big{background:var(--ac2);border-color:var(--ac)}.big .v{font-size:26px;color:var(--ac)}
+.neg .v{color:var(--rd)!important}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input,select,button{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button.s{padding:6px 10px;font-size:13px}
+button.g{background:transparent;color:var(--rd);border:1px solid var(--bd)}
+form button{width:100%;margin-top:12px}
+.it{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.it b{display:block}.m{color:var(--mu);font-size:13px}
+.tog{display:flex;gap:6px;margin-bottom:12px}
+.tog button{background:var(--card);color:var(--tx);border:1px solid var(--bd);flex:1}
+.tog button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:12px 2px;font-size:12px}
+nav button.on{color:var(--ac)}
+.add{display:flex;gap:6px;margin-top:6px}.add input{width:80px}
+.warn{color:var(--rd);font-weight:600} .card{box-shadow:0 1px 3px rgba(0,0,0,.06)} .big{background:linear-gradient(135deg,#1f7a4d,#155c3a);border:0;color:#fff} .big .k{color:#ffffffcc} .big .v{color:#fff;font-size:28px} .big.neg{background:linear-gradient(135deg,#b23a2e,#7d2219)} .big.neg .v{color:#fff!important} nav{overflow-x:auto} nav button{flex:1 0 auto;padding:8px 12px;font-size:10.5px;line-height:1.3} nav button.on{background:var(--ac2)} svg text{fill:var(--mu);font-size:10px} .b1{fill:var(--mu);background:var(--mu);opacity:.35} .b2{fill:var(--ac);background:var(--ac)} .b3{fill:var(--rd)} .lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle} .bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin-top:4px} .bar i{display:block;height:100%;background:var(--ac)} .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);font-size:12px;margin:2px 4px 2px 0} .disp{text-align:right;font-size:30px;font-weight:700;min-height:56px;word-break:break-all} .disp small{display:block;font-size:14px;color:var(--mu);font-weight:400;min-height:20px} .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px} .pad button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:16px 0;font-size:19px} .pad .op{background:var(--ac2);color:var(--ac)} .pad .eq{background:var(--ac);color:#fff}
+</style></head><body>
+<main><h1>Ny Boutique-ko</h1><div id="v"></div></main>
+<nav id="nav"></nav>
+<script>
+const KEY="boutique-v1";
+let S={products:[],orders:[],expenses:[],ads:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const ar=n=>new Intl.NumberFormat("fr-FR").format(Math.round(n||0)).replace(/[\u202f\u00a0]/g," ")+" Ar";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab="home",period="month";
+const TABS0=[["home","Fandraisana"],["orders","Fanafarana"],["stock","Entana"],["exp","Fandaniana"],["ads","Dokambarotra"]];
+const ST={wait:"Miandry",sent:"Nalefa",done:"Voaray",cancel:"Nofoanana"};
+const inP=d=>period==="all"||String(d).slice(0,7)===today().slice(0,7);
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const num=v=>Math.max(0,parseFloat(v)||0);
+
+function stats(){
+ const o=S.orders.filter(x=>x.status!=="cancel"&&inP(x.date));
+ const rev=sum(o,x=>x.qty*x.price),cogs=sum(o,x=>x.qty*x.cost);
+ const exp=sum(S.expenses.filter(x=>inP(x.date)),x=>x.amount);
+ const ads=sum(S.ads.filter(x=>inP(x.date)),x=>x.amount);
+ return{n:o.length,rev,cogs,exp,ads,profit:rev-cogs-exp-ads};
+}
+function home(){
+ const s=stats(),low=S.products.filter(p=>p.qty<=3);
+ const val=sum(S.products,p=>p.qty*p.cost);
+ return `<div class="tog"><button class="${period==="month"?"on":""}" onclick="per('month')">Volana ity</button><button class="${period==="all"?"on":""}" onclick="per('all')">Rehetra</button></div>
+ <div class="card big ${s.profit<0?"neg":""}"><div class="k">Tombony madio</div><div class="v">${ar(s.profit)}</div></div>
+ <div class="grid">
+ <div class="card"><div class="k">Varotra (${s.n} fanafarana)</div><div class="v">${ar(s.rev)}</div></div>
+ <div class="card"><div class="k">Vidiny entana</div><div class="v">${ar(s.cogs)}</div></div>
+ <div class="card"><div class="k">Fandaniana</div><div class="v">${ar(s.exp)}</div></div>
+ <div class="card"><div class="k">Dokambarotra</div><div class="v">${ar(s.ads)}</div></div>
+ <div class="card"><div class="k">Dokambarotra isaky ny fanafarana</div><div class="v">${s.n?ar(s.ads/s.n):"-"}</div></div>
+ <div class="card"><div class="k">Sandan-entana ao amin ny tahiry</div><div class="v">${ar(val)}</div></div></div>
+ ${dash()}<h2>Entana mbola vitsy (3 na latsaka)</h2>
+ <div class="card">${low.length?low.map(p=>`<div class="it"><span>${esc(p.name)}</span><span class="warn">${p.qty}</span></div>`).join(""):`<span class="m">Mbola tsy misy</span>`}</div>`+bk();
+}
+const TABS=[['home','Fandraisana','📊'],['orders','Fanafarana','🧾'],['stock','Entana','📦'],['exp','Fandaniana','💸'],['ads','Dokambarotra','📣'],['calc','Kajy','🧮']]; const MN=['Jan','Feb','Mar','Apr','Mey','Jon','Jol','Aog','Sep','Okt','Nov','Des']; function months(n){const r=[],d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);r.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return r} function mStat(m){const o=S.orders.filter(x=>x.status!=='cancel'&&x.date.slice(0,7)===m);const rev=sum(o,x=>x.qty*x.price),cogs=sum(o,x=>x.qty*x.cost);const e=sum(S.expenses.filter(x=>x.date.slice(0,7)===m),x=>x.amount)+sum(S.ads.filter(x=>x.date.slice(0,7)===m),x=>x.amount);return{rev:rev,profit:rev-cogs-e}} function dash(){const ms=months(6),d=ms.map(mStat);const M=Math.max(1,...d.map(x=>Math.max(x.rev,Math.abs(x.profit))));const bars=d.map((x,i)=>{const X=i*53+8,h1=x.rev*85/M,h2=Math.min(x.profit>=0?85:35,Math.abs(x.profit)*85/M);return `<rect class='b1' x='${X}' y='${95-h1}' width='17' height='${h1}' rx='3'/><rect class='${x.profit>=0?'b2':'b3'}' x='${X+19}' y='${x.profit>=0?95-h2:95}' width='17' height='${h2}' rx='3'/><text x='${X+18}' y='140' text-anchor='middle'>${MN[+ms[i].slice(5)-1]}</text>`}).join(''); const o=S.orders.filter(x=>x.status!=='cancel'&&inP(x.date)),tot=sum(o,x=>x.qty*x.price)||1; const ch=['Facebook','WhatsApp','Hafa'].map(c=>{const v=sum(o.filter(x=>x.ch===c),x=>x.qty*x.price);return `<div class='it'><span>${c}</span><b style='display:inline'>${ar(v)}</b></div><div class='bar'><i style='width:${v*100/tot}%'></i></div>`}).join(`<div style='height:8px'></div>`); const top={};o.forEach(x=>{top[x.pname]=(top[x.pname]||0)+x.qty*(x.price-x.cost)});const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5); const stc=Object.keys(ST).map(k=>`<span class='pill'>${ST[k]}: ${S.orders.filter(x=>x.status===k&&inP(x.date)).length}</span>`).join(''); return `<h2>Varotra sy tombony (6 volana farany)</h2><div class='card'><svg viewBox='0 0 320 145' width='100%' role='img'>${bars}</svg><div class='m'><span class='lg b1'></span> Varotra &nbsp; <span class='lg b2'></span> Tombony</div></div><h2>Fanafarana araka ny toetra</h2><div class='card'>${stc}</div><h2>Varotra araka ny toerana</h2><div class='card'>${ch}</div><h2>Entana mitondra tombony indrindra</h2><div class='card'>${tp.length?tp.map(t=>`<div class='it'><span>${esc(t[0])}</span><b style='display:inline'>${ar(t[1])}</b></div>`).join(''):`<span class='m'>Mbola tsy misy</span>`}</div>`} let KP={},CX=''; const KEYS=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','00','.','=']; function calc(){let rate='600';try{rate=localStorage.getItem('rate')||rate}catch(e){} setTimeout(()=>{kp();kd()},0); return `<div class='card'><b>Kajy vidiny (entana avy any Chine)</b><label>Anarana (raha hampiditra ao amin ny entana)</label><input id='kn'><div class='row2'><div><label>Vidiny iray (¥)</label><input id='ky' type='number' min='0' step='any' oninput='kp()'></div><div><label>1 ¥ = ... Ar (ovao araka ny taha ankehitriny)</label><input id='kr' type='number' min='0' step='any' value='${rate}' oninput='kp()'></div></div><div class='row2'><div><label>Isa</label><input id='kq' type='number' min='1' value='1' oninput='kp()'></div><div><label>Tombony irina (%)</label><input id='km' type='number' min='0' value='40' oninput='kp()'></div></div><div class='row2'><div><label>Fitaterana manontolo (Ar)</label><input id='ks' type='number' min='0' value='0' oninput='kp()'></div><div><label>Hetra / fandoavana hafa (Ar)</label><input id='kt' type='number' min='0' value='0' oninput='kp()'></div></div><div id='kout' style='margin-top:12px'></div></div><div class='card'><div class='disp'><small id='cx2'></small><span id='cd'>0</span></div><div class='pad'>${KEYS.map(k=>`<button data-k='${k}' class='${k==='='?'eq':'+−×÷%'.includes(k)?'op':''}'>${k}</button>`).join('')}</div></div>`} function kp(){const g=i=>num($('#'+i).value);const y=g('ky'),r=g('kr'),q=Math.max(1,g('kq')),m=g('km'),tot=y*r*q+g('ks')+g('kt'),u=tot/q,sell=Math.ceil(u*(1+m/100)/100)*100;try{localStorage.setItem('rate',$('#kr').value)}catch(e){} KP={u:u,sell:sell,q:q};$('#kout').innerHTML=`<div class='grid'><div><div class='k'>Vidiny manontolo</div><div class='v'>${ar(tot)}</div></div><div><div class='k'>Vidiny tonga iray</div><div class='v'>${ar(u)}</div></div><div><div class='k'>Vidiny fivarotana soso-kevitra</div><div class='v'>${ar(sell)}</div></div><div><div class='k'>Tombony iray</div><div class='v'>${ar(sell-u)}</div></div></div><div class='m' style='margin-top:6px'>Tombony amin ny varotra: ${sell?((sell-u)*100/sell).toFixed(1):0}% · Tombony manontolo: ${ar((sell-u)*q)}</div><button style='width:100%;margin-top:10px' onclick='kadd()'>Ampio ao amin ny Entana</button>`} function kadd(){const n=$('#kn').value.trim();if(!n||!KP.sell){alert('Ampidiro ny anarana sy ny vidiny');return}S.products.push({id:uid(),name:n,cost:KP.u,price:KP.sell,qty:Math.floor(KP.q)});save();go('stock')} function ev(s){const t=s.replace(/\s/g,'');let i=0;const P=()=>{let v=T();while(t[i]==='+'||t[i]==='−'){const o=t[i++];const w=T();v=o==='+'?v+w:v-w}return v};const T=()=>{let v=F();while(t[i]==='×'||t[i]==='÷'){const o=t[i++];const w=F();v=o==='×'?v*w:v/w}return v};const F=()=>{if(t[i]==='−'){i++;return -F()}const a=i;while(i<t.length&&/[0-9.]/.test(t[i]))i++;if(a===i)return NaN;let v=parseFloat(t.slice(a,i));while(t[i]==='%'){i++;v/=100}return v};const v=P();return i===t.length&&isFinite(v)?v:null} function kd(){const e=$('#cd');if(!e)return;e.textContent=CX||'0';const v=ev(CX);$('#cx2').textContent=CX&&v!==null?'= '+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:6}).format(v):''} function kk(k){if(k==='C')CX='';else if(k==='⌫')CX=CX.slice(0,-1);else if(k==='='){const v=ev(CX);if(v!==null)CX=String(+v.toFixed(8))}else CX+=k;kd()} document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kk(b.dataset.k)}); function bk(){return `<h2>Tahiry (backup)</h2><div class="card"><div class="m">Voatahiry ao amin ny finday ity. Manaova backup tsindraindray.</div><div class="row2" style="margin-top:8px"><button onclick="bkx()">Hanao backup</button><button onclick="document.getElementById('bki').click()">Hamerina backup</button></div><input id="bki" type="file" accept=".json" hidden onchange="bki(this)"></div>`}
+function bkx(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='boutique-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}
+function bki(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products)throw 0;S=Object.assign({products:[],orders:[],expenses:[],ads:[]},d);save();render();alert('Vita ny famerenana')}catch(e){alert('Rakitra diso')}};r.readAsText(f)}
+function orders(){
+ const ps=S.products;
+ const list=[...S.orders].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<div class="card"><form onsubmit="addOrder(event)">
+ <label>Mpanjifa</label><input name="c" required>
+ <div class="row2"><div><label>Finday</label><input name="t" type="tel"></div>
+ <div><label>Avy aiza</label><select name="ch"><option>Facebook</option><option>WhatsApp</option><option>Hafa</option></select></div></div>
+ <label>Entana</label><select name="p" required>${ps.length?ps.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.qty}) - ${ar(p.price)}</option>`).join(""):`<option value="">Ampio entana aloha</option>`}</select>
+ <div class="row2"><div><label>Isa</label><input name="q" type="number" min="1" value="1" required></div>
+ <div><label>Daty</label><input name="d" type="date" value="${today()}" required></div></div>
+ <button>Ampio ny fanafarana</button></form></div>
+ <h2>Lisitry ny fanafarana (${list.length})</h2>
+ ${list.map(o=>`<div class="card"><div class="it"><div><b>${esc(o.cust)}</b><span class="m">${esc(o.phone)} · ${esc(o.ch)} · ${o.date}</span></div><button class="s g" onclick="del('orders','${o.id}')">Fafao</button></div>
+ <div class="it" style="margin-top:8px"><span>${o.qty} x ${esc(o.pname)} = <b style="display:inline">${ar(o.qty*o.price)}</b></span>
+ <select style="width:auto" onchange="setSt('${o.id}',this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${o.status===k?"selected":""}>${ST[k]}</option>`).join("")}</select></div></div>`).join("")||`<div class="m">Mbola tsy misy fanafarana</div>`}`;
+}
+function stock(){
+ return `<div class="card"><form onsubmit="addProd(event)">
+ <label>Anaran ny entana</label><input name="n" required>
+ <div class="row2"><div><label>Vidiny nividianana (miaraka amin ny fitaterana)</label><input name="c" type="number" min="0" required></div>
+ <div><label>Vidiny fivarotana</label><input name="p" type="number" min="0" required></div></div>
+ <label>Isa ao amin ny tahiry</label><input name="q" type="number" min="0" value="0" required>
+ <button>Ampio ny entana</button></form></div>
+ <h2>Tahiry (${S.products.length})</h2>
+ ${S.products.map(p=>`<div class="card"><div class="it"><div><b>${esc(p.name)}</b><span class="m">Nividy ${ar(p.cost)} · Varotra ${ar(p.price)} · Tombony/iray ${ar(p.price-p.cost)}</span></div>
+ <div class="v ${p.qty<=3?"warn":""}">${p.qty}</div></div>
+ <div class="it"><div class="add"><input type="number" min="1" id="r${p.id}" placeholder="Isa"><button class="s" onclick="restock('${p.id}')">+ Ampio</button></div><button class="s g" onclick="del('products','${p.id}')">Fafao</button></div></div>`).join("")||`<div class="m">Mbola tsy misy entana</div>`}`;
+}
+function money(kind,title,cats,lab){
+ const list=[...S[kind]].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<div class="card"><form onsubmit="addMoney(event,'${kind}')">
+ <label>${lab}</label><select name="k">${cats.map(c=>`<option>${c}</option>`).join("")}</select>
+ <label>Fanazavana</label><input name="n">
+ <div class="row2"><div><label>Vola (Ar)</label><input name="a" type="number" min="1" required></div>
+ <div><label>Daty</label><input name="d" type="date" value="${today()}" required></div></div>
+ <button>Ampio</button></form></div>
+ <h2>${title}: ${ar(sum(list.filter(x=>inP(x.date)),x=>x.amount))} ${period==="month"?"(volana ity)":""}</h2>
+ ${list.map(x=>`<div class="card it"><div><b>${esc(x.cat)}</b><span class="m">${esc(x.note)} ${x.date}</span></div><div style="text-align:right"><b style="display:block">${ar(x.amount)}</b><button class="s g" onclick="del('${kind}','${x.id}')">Fafao</button></div></div>`).join("")||`<div class="m">Mbola tsy misy</div>`}`;
+}
+function render(){
+ $("#nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span style='font-size:18px'>${t[2]}</span><br>${t[1]}</button>`).join("");
+ $("#v").innerHTML=tab==="home"?home():tab=='calc'?calc():tab==="orders"?orders():tab==="stock"?stock():tab==="exp"?
+ `<div class="tog"><button class="${period==="month"?"on":""}" onclick="per('month')">Volana ity</button><button class="${period==="all"?"on":""}" onclick="per('all')">Rehetra</button></div>`+money("expenses","Fandaniana",["Fitaterana","Hofan-trano","Fonosana","Karama","Hafa"],"Karazana")
+ :`<div class="tog"><button class="${period==="month"?"on":""}" onclick="per('month')">Volana ity</button><button class="${period==="all"?"on":""}" onclick="per('all')">Rehetra</button></div>`+money("ads","Dokambarotra",["Facebook","WhatsApp","TikTok","Hafa"],"Toerana");
+}
+const go=t=>{tab=t;render();window.scrollTo(0,0)};
+const per=p=>{period=p;render()};
+function addProd(e){e.preventDefault();const f=e.target;
+ S.products.push({id:uid(),name:f.n.value.trim(),cost:num(f.c.value),price:num(f.p.value),qty:Math.floor(num(f.q.value))});save();render()}
+function restock(id){const p=S.products.find(x=>x.id===id),n=Math.floor(num($("#r"+id).value));if(p&&n){p.qty+=n;save();render()}}
+function addOrder(e){e.preventDefault();const f=e.target;
+ const p=S.products.find(x=>x.id===f.p.value);if(!p)return;
+ const q=Math.floor(num(f.q.value));
+ if(q<1)return;
+ if(q>p.qty){alert(`Tsy ampy ny entana (mbola ${p.qty})`);return}
+ p.qty-=q;
+ S.orders.push({id:uid(),cust:f.c.value.trim(),phone:f.t.value.trim(),ch:f.ch.value,pid:p.id,pname:p.name,qty:q,price:p.price,cost:p.cost,date:f.d.value,status:"wait"});
+ save();render()}
+function setSt(id,st){const o=S.orders.find(x=>x.id===id),p=S.products.find(x=>x.id===o.pid);
+ if(o.status!=="cancel"&&st==="cancel"&&p)p.qty+=o.qty;
+ if(o.status==="cancel"&&st!=="cancel"&&p){if(p.qty<o.qty){alert(`Tsy ampy ny entana (mbola ${p.qty})`);render();return}p.qty-=o.qty}
+ o.status=st;save();render()}
+function addMoney(e,kind){e.preventDefault();const f=e.target;
+ S[kind].push({id:uid(),cat:f.k.value,note:f.n.value.trim(),amount:num(f.a.value),date:f.d.value});save();render()}
+function del(kind,id){
+ if(!confirm("Hamafa tokoa ve?"))return;
+ if(kind==="orders"){const o=S.orders.find(x=>x.id===id),p=S.products.find(x=>x.id===o.pid);if(o.status!=="cancel"&&p)p.qty+=o.qty}
+ S[kind]=S[kind].filter(x=>x.id!==id);save();render()}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
